@@ -127,7 +127,7 @@ export default function FormTambahSoal({ onTambahSoal, quizzes = [] }) {
         await Promise.all(optionRequests);
       }
 
-      toast.success("Soal berhasil disimpan ke database!");
+      toast.success("Soal berhasil disimpan ke database");
 
       if (onTambahSoal) {
         onTambahSoal({

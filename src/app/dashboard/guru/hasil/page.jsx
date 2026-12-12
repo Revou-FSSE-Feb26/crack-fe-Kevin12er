@@ -194,7 +194,7 @@ export default function HasilUjianGuruPage() {
           </div>
           <button
             onClick={() =>
-              toast.info("Fitur unduh laporan PDF/Excel siap diintegrasikan!")
+              toast.info("Fitur unduh laporan PDF/Excel siap diintegrasikan")
             }
             className="w-fit cursor-pointer rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-primary shadow-md transition-colors hover:bg-brand-hover"
           >

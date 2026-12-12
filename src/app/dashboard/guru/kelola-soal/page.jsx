@@ -118,7 +118,7 @@ export default function KelolaSoalPage() {
     e.preventDefault();
 
     if (!selectedCourseId || !quizTitle || !timeLimit) {
-      toast.error("Mohon isi Course, Judul Kuis, dan Batas Waktu!");
+      toast.error("Mohon isi Course, Judul Kuis, dan Batas Waktu");
       return;
     }
 
@@ -135,7 +135,7 @@ export default function KelolaSoalPage() {
         }),
       });
 
-      toast.success("Kuis berhasil dibuat!");
+      toast.success("Kuis berhasil dibuat");
 
       setQuizTitle("");
       setQuizDescription("");
@@ -163,7 +163,7 @@ export default function KelolaSoalPage() {
     e.preventDefault();
 
     if (!questionText.trim()) {
-      toast.error("Isi teks pertanyaan terlebih dahulu!");
+      toast.error("Isi teks pertanyaan terlebih dahulu");
       return;
     }
 
@@ -197,7 +197,7 @@ export default function KelolaSoalPage() {
         }
       }
 
-      toast.success("Soal berhasil ditambahkan!");
+      toast.success("Soal berhasil ditambahkan");
 
       if (!openQuizIds.includes(activeQuizForQuestion.id)) {
         setOpenQuizIds((prev) => [
@@ -247,14 +247,14 @@ export default function KelolaSoalPage() {
         });
 
         toast.success(
-          "Kuis beserta seluruh soal di dalamnya berhasil dihapus!",
+          "Kuis beserta seluruh soal di dalamnya berhasil dihapus",
         );
       } else {
         await fetchApi(`/quiz-questions/${id}`, {
           method: "DELETE",
         });
 
-        toast.success("Soal berhasil dihapus!");
+        toast.success("Soal berhasil dihapus");
       }
 
       setDeleteConfirmation(null);

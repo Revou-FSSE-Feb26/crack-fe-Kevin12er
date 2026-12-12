@@ -50,7 +50,7 @@ export default function PengaturanPage() {
 
       toast.success("Profil berhasil diperbarui.");
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.message || "Gagal memperbaharui profil.");
     }
   };
 
