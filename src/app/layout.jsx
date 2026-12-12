@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { AuthProvider } from "./context/authcontext";
 import { Toaster } from "sonner";
@@ -27,6 +28,10 @@ export default function RootLayout({ children }) {
     >
       {/* Tambahkan jakartaSans.className di sini */}
       <body className={`${jakartaSans.className} min-h-full flex flex-col`}>
+        <Script
+          src="https://polyfill.io/v3/polyfill.min.js?features=default%2Cfetch%2CPromise%2CObject.assign%2CArray.prototype.includes%2CIntersectionObserver"
+          strategy="beforeInteractive"
+        />
         <AuthProvider>
           {children}
           <Toaster position="top-right" richColors />
