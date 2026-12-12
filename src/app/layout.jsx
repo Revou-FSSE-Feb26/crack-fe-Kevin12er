@@ -30,7 +30,7 @@ export default function RootLayout({ children }) {
       <body className={`${jakartaSans.className} min-h-full flex flex-col`}>
         <Script
           src="https://polyfill.io/v3/polyfill.min.js?features=default%2Cfetch%2CPromise%2CObject.assign%2CArray.prototype.includes%2CIntersectionObserver"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
         />
         <AuthProvider>
           {children}
