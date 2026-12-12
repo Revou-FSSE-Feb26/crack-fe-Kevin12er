@@ -107,14 +107,19 @@ export default function RegisterPage() {
   return (
     <>
       <Navbar />
-      <section className="flex min-h-screen items-center justify-center bg-base p-4 text-primary font-jakarta">
-        <div className="absolute w-150 h-150 rounded-full pointer-events-none -top-37.5 left-1/2 -translate-x-1/2 z-0 bg-[radial-gradient(circle,var(--color-brand-soft)_0%,transparent_70%)]" />
-        <div className="w-full max-w-md rounded-2xl bg-surface p-8 shadow-2xl border border-line relative z-10">
-          <div className="flex justify-between items-center mb-6">
-            <h1 className="text-brand text-lg md:text-xl font-bold">
-              Learn<span className="font-bold text-primary">Bridge</span>
+
+      <div className="relative min-h-[calc(100vh-80px)] flex items-center justify-center p-4 py-12 bg-base text-primary font-jakarta overflow-hidden">
+        {/* Ambient Glow */}
+        <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-0 h-[450px] w-[450px] rounded-full bg-brand/10 blur-[120px] opacity-60" />
+
+        <div className="relative z-10 w-full max-w-md rounded-[2rem] bg-surface/80 p-8 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-line backdrop-blur-xl">
+          <div className="text-center mb-8">
+            <h1 className="text-3xl font-extrabold tracking-tight text-brand">
+              Learn<span className="text-primary font-medium">Bridge</span>
             </h1>
-            <h2 className="text-sm font-bold text-brand">Daftar Akun Siswa</h2>
+            <p className="text-xs font-bold uppercase tracking-widest text-muted mt-2">
+              Daftar Akun Siswa Baru
+            </p>
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -127,7 +132,7 @@ export default function RegisterPage() {
             <div>
               <label
                 htmlFor="nama-lengkap"
-                className="block text-xs font-semibold text-secondary uppercase tracking-wider mb-2"
+                className="block text-xs font-bold text-secondary uppercase tracking-wider mb-2"
               >
                 Nama Lengkap
               </label>
@@ -142,10 +147,10 @@ export default function RegisterPage() {
                     message: "Nama minimal 2 karakter",
                   },
                 })}
-                className={`w-full rounded-xl border bg-base p-3.5 text-sm text-primary placeholder:text-muted focus:outline-none transition-all ${
+                className={`w-full rounded-2xl border bg-base/80 px-4 py-3.5 text-sm text-primary placeholder:text-muted/40 focus:outline-none transition-all ${
                   errors.nama
-                    ? "border-av-red focus:border-av-red"
-                    : "border-line focus:border-brand focus:ring-1 focus:ring-brand"
+                    ? "border-av-red focus:border-av-red focus:ring-1 focus:ring-av-red"
+                    : "border-line focus:border-brand focus:ring-1 focus:ring-brand focus:bg-base"
                 }`}
               />
               {errors.nama && (
@@ -158,7 +163,7 @@ export default function RegisterPage() {
             <div>
               <label
                 htmlFor="daftar-email"
-                className="block text-xs font-semibold text-secondary uppercase tracking-wider mb-2"
+                className="block text-xs font-bold text-secondary uppercase tracking-wider mb-2"
               >
                 Email
               </label>
@@ -173,10 +178,10 @@ export default function RegisterPage() {
                     message: "Format email tidak valid",
                   },
                 })}
-                className={`w-full rounded-xl border bg-base p-3.5 text-sm text-primary placeholder:text-muted focus:outline-none transition-all ${
+                className={`w-full rounded-2xl border bg-base/80 px-4 py-3.5 text-sm text-primary placeholder:text-muted/40 focus:outline-none transition-all ${
                   errors.email
-                    ? "border-av-red focus:border-av-red"
-                    : "border-line focus:border-brand focus:ring-1 focus:ring-brand"
+                    ? "border-av-red focus:border-av-red focus:ring-1 focus:ring-av-red"
+                    : "border-line focus:border-brand focus:ring-1 focus:ring-brand focus:bg-base"
                 }`}
               />
               {errors.email && (
@@ -189,7 +194,7 @@ export default function RegisterPage() {
             <div>
               <label
                 htmlFor="password-input"
-                className="block text-xs font-semibold text-secondary uppercase tracking-wider mb-2"
+                className="block text-xs font-bold text-secondary uppercase tracking-wider mb-2"
               >
                 Password
               </label>
@@ -204,10 +209,10 @@ export default function RegisterPage() {
                     message: "Password minimal 6 karakter",
                   },
                 })}
-                className={`w-full rounded-xl border bg-base p-3.5 text-sm text-primary placeholder:text-muted focus:outline-none transition-all ${
+                className={`w-full rounded-2xl border bg-base/80 px-4 py-3.5 text-sm text-primary placeholder:text-muted/40 focus:outline-none transition-all ${
                   errors.password
-                    ? "border-av-red focus:border-av-red"
-                    : "border-line focus:border-brand focus:ring-1 focus:ring-brand"
+                    ? "border-av-red focus:border-av-red focus:ring-1 focus:ring-av-red"
+                    : "border-line focus:border-brand focus:ring-1 focus:ring-brand focus:bg-base"
                 }`}
               />
               {errors.password && (
@@ -220,7 +225,7 @@ export default function RegisterPage() {
             <div>
               <label
                 htmlFor="password-repeat"
-                className="block text-xs font-semibold text-secondary uppercase tracking-wider mb-2"
+                className="block text-xs font-bold text-secondary uppercase tracking-wider mb-2"
               >
                 Konfirmasi Password
               </label>
@@ -233,10 +238,10 @@ export default function RegisterPage() {
                   validate: (value) =>
                     value === password || "Password tidak cocok",
                 })}
-                className={`w-full rounded-xl border bg-base p-3.5 text-sm text-primary placeholder:text-muted focus:outline-none transition-all ${
+                className={`w-full rounded-2xl border bg-base/80 px-4 py-3.5 text-sm text-primary placeholder:text-muted/40 focus:outline-none transition-all ${
                   errors.confirmPassword
-                    ? "border-av-red focus:border-av-red"
-                    : "border-line focus:border-brand focus:ring-1 focus:ring-brand"
+                    ? "border-av-red focus:border-av-red focus:ring-1 focus:ring-av-red"
+                    : "border-line focus:border-brand focus:ring-1 focus:ring-brand focus:bg-base"
                 }`}
               />
               {errors.confirmPassword && (
@@ -249,21 +254,21 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-4 w-full cursor-pointer rounded-xl bg-brand py-3.5 text-sm font-semibold text-primary shadow-lg transition-all hover:bg-brand-hover active:scale-[0.98] disabled:opacity-50"
+              className="mt-2 w-full cursor-pointer rounded-2xl bg-brand py-4 text-sm font-bold text-primary shadow-lg shadow-brand/20 transition-all hover:bg-brand-hover active:scale-[0.98] disabled:opacity-50"
             >
               {isSubmitting ? "Mendaftarkan..." : "Daftar Akun Siswa"}
             </button>
           </form>
 
-          <div className="text-center mt-6 text-xs text-secondary">
+          <p className="text-xs font-semibold text-secondary text-center mt-5">
             Sudah punya akun?{" "}
             <a
               href="/login"
-              className="text-brand hover:underline font-semibold"
+              className="text-brand hover:underline cursor-pointer font-bold inline-block active:scale-95 transition-all"
             >
               Masuk di sini
             </a>
-          </div>
+          </p>
 
           <div className="mt-8 pt-6 border-t border-line text-center">
             <p className="text-xs text-muted">
@@ -271,7 +276,7 @@ export default function RegisterPage() {
             </p>
           </div>
         </div>
-      </section>
+      </div>
       <Footer />
     </>
   );

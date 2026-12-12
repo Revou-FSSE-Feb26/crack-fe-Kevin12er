@@ -7,54 +7,111 @@ import Navbar from "./components/layout/Navbar";
 
 export default function HeroPage() {
   return (
-    <main className="bg-base overflow-x-clip">
+    <main className="bg-base overflow-x-clip font-jakarta selection:bg-brand/30 selection:text-brand">
       <Navbar />
-      <section className="relative bg-base px-4 py-12 text-white md:px-8 lg:px-12">
-        {/* Green middle gradient */}
-        <div className="pointer-events-none absolute left-1/2 -top-45 z-0 h-105 w-105 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.12)_0%,transparent_70%)] md:h-150 md:w-150" />
+      
+      {/* Hero Section */}
+      <section className="relative bg-base px-4 pt-20 pb-24 text-white md:px-8 lg:px-12 min-h-[90vh] flex items-center">
+        {/* Abstract Background Glows */}
+        <div className="pointer-events-none absolute left-[-10%] top-[-10%] z-0 h-[600px] w-[600px] rounded-full bg-brand/10 blur-[120px] opacity-50" />
+        <div className="pointer-events-none absolute right-[-10%] bottom-[-10%] z-0 h-[500px] w-[500px] rounded-full bg-av-blue/5 blur-[100px] opacity-30" />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col justify-center gap-8 py-10 md:min-h-[70vh]">
-          <span className="inline-flex w-fit rounded-2xl border border-brand bg-brand/20 px-6 py-2 text-center font-jakarta text-sm font-bold text-brand backdrop-blur-md md:text-[16px]">
-            Platform belajar generasi baru
-          </span>
+        <div className="relative z-10 mx-auto w-full max-w-6xl">
+          <div className="flex flex-col items-center text-center gap-10">
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/50 px-4 py-2 text-xs font-bold text-brand backdrop-blur-md">
+              <span className="flex h-2 w-2 rounded-full bg-brand animate-pulse" />
+              PLATFORM BELAJAR MATEMATIKA SMK #1
+            </div>
 
-          <div className="flex flex-col gap-3">
-            <span className="inline-block font-jakarta text-4xl font-bold leading-tight sm:text-5xl md:text-6xl lg:text-7xl">
-              Kuasai Matematika.
-            </span>
-            <span className="inline-block font-jakarta text-3xl font-bold leading-tight text-brand sm:text-4xl md:text-5xl">
-              Bertahap dan menyenangkan.
-            </span>
-            <span className="inline-block font-jakarta text-3xl font-bold italic leading-tight text-ghost sm:text-4xl md:text-5xl">
-              Selesaikan tantangannya
-            </span>
-            <p className="mt-2 max-w-2xl font-jakarta text-sm text-muted sm:text-[16px] md:text-lg">
-              Platform belajar Matematika yang didesign untuk mempermudah guru
-              dalam mentracking perkembangan muridnya, ambil kendali atas
-              progress siswa secara real time.
-            </p>
-            <Link
-              className="mt-5 w-full rounded-2xl bg-brand px-6 py-3 text-center font-jakarta font-bold text-primary transition active:scale-95 hover:bg-brand-hover sm:w-fit"
-              href="/login"
-            >
-              Mulai gratis
-            </Link>
+            {/* Main Heading */}
+            <div className="flex flex-col gap-6 max-w-5xl">
+              <h1 className="font-jakarta text-5xl font-extrabold leading-[1.05] sm:text-7xl md:text-8xl lg:text-9xl tracking-tight text-white drop-shadow-sm">
+                Bikin Matematika <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-emerald-400">Jadi Lebih Asik.</span>
+              </h1>
+              
+              <p className="mx-auto max-w-2xl font-jakarta text-lg text-secondary/80 leading-relaxed md:text-xl md:leading-loose">
+                Solusi belajar interaktif untuk siswa dan sistem tracking real-time untuk guru. 
+                Selesaikan tantangan, raih skor tertinggi, dan kuasai materi dengan cara yang modern.
+              </p>
+            </div>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+              <Link
+                className="w-full sm:w-auto rounded-2xl bg-brand px-10 py-5 text-center font-jakarta font-extrabold text-base text-primary transition-all active:scale-95 hover:bg-brand-hover shadow-[0_0_40px_rgba(16,185,129,0.2)]"
+                href="/login"
+              >
+                Mulai Belajar Sekarang
+              </Link>
+              <Link
+                className="w-full sm:w-auto rounded-2xl border border-line bg-surface/40 px-10 py-5 text-center font-jakarta font-extrabold text-base text-primary transition-all hover:bg-surface hover:border-brand/30 active:scale-95"
+                href="/register"
+              >
+                Daftar Akun Baru
+              </Link>
+            </div>
+
+            {/* Hero Stats/Social Proof */}
+            <div className="mt-10 pt-10 border-t border-line w-full grid grid-cols-2 md:grid-cols-4 gap-8">
+              <div className="flex flex-col gap-1">
+                <span className="text-3xl font-bold text-white">100+</span>
+                <span className="text-xs font-bold text-muted uppercase tracking-widest">Materi SMK</span>
+              </div>
+              <div className="flex flex-col gap-1">
+                <span className="text-3xl font-bold text-white">1k+</span>
+                <span className="text-xs font-bold text-muted uppercase tracking-widest">Siswa Aktif</span>
+              </div>
+              <div className="flex flex-col gap-1">
+                <span className="text-3xl font-bold text-white">Real-time</span>
+                <span className="text-xs font-bold text-muted uppercase tracking-widest">Tracking Guru</span>
+              </div>
+              <div className="flex flex-col gap-1">
+                <span className="text-3xl font-bold text-white">Gamified</span>
+                <span className="text-xs font-bold text-muted uppercase tracking-widest">Kuis Interaktif</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/*Marquee*/}
-      <Marquee />
-      {/*Marquee*/}
-      <section className="px-4 py-16 md:px-8 lg:px-12">
-        <div className="mx-auto w-full max-w-6xl">
-          <p className="mb-2 font-jakarta text-sm font-bold uppercase tracking-widest text-brand">
-            Kenapa LearnBridge
-          </p>
-          <h2 className="mb-8 font-jakarta text-2xl font-bold text-primary md:text-3xl">
-            Semua yang kamu butuhkan.
-          </h2>
+      {/* Marquee Section */}
+      <div className="py-10 bg-surface/20 border-y border-line">
+        <Marquee />
+      </div>
+
+      {/* Features Section */}
+      <section className="px-4 py-32 md:px-8 lg:px-12 bg-base relative overflow-hidden">
+        {/* Subtle decorative grid */}
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(var(--color-line-strong) 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+        
+        <div className="relative z-10 mx-auto w-full max-w-6xl">
+          <div className="flex flex-col items-center text-center mb-20">
+            <span className="mb-4 inline-block font-jakarta text-sm font-black uppercase tracking-[0.3em] text-brand">
+              FITUR UTAMA
+            </span>
+            <h2 className="font-jakarta text-4xl font-extrabold text-primary md:text-5xl lg:text-6xl max-w-3xl">
+              Didesain untuk Memaksimalkan Potensi Belajar.
+            </h2>
+            <div className="mt-8 h-1.5 w-24 rounded-full bg-gradient-to-r from-brand to-transparent" />
+          </div>
+          
           <Card />
+        </div>
+      </section>
+
+      {/* Simple CTA Section before footer */}
+      <section className="px-4 py-24 md:px-8 lg:px-12">
+        <div className="mx-auto w-full max-w-5xl rounded-[2.5rem] bg-gradient-to-br from-brand/20 to-surface border border-brand/20 p-10 md:p-20 text-center">
+          <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-6">Siap Untuk Jadi Jagoan Matematika?</h2>
+          <p className="text-secondary text-lg mb-10 max-w-2xl mx-auto">Gabung sekarang dan rasakan pengalaman belajar yang berbeda dari biasanya.</p>
+          <Link
+            href="/register"
+            className="inline-block rounded-2xl bg-brand px-12 py-5 font-jakarta font-black text-primary shadow-xl shadow-brand/20 hover:scale-105 transition-transform"
+          >
+            GABUNG SEKARANG — GRATIS
+          </Link>
         </div>
       </section>
 

@@ -126,17 +126,17 @@ export default function LoginPage() {
     <>
       <Navbar />
 
-      <div className="flex min-h-screen items-center justify-center bg-base text-primary p-4 font-jakarta">
-        <div className="absolute w-150 h-150 rounded-full pointer-events-none -top-37.5 left-1/2 -translate-x-1/2 z-0 bg-[radial-gradient(circle,var(--color-brand-soft)_0%,transparent_70%)]" />
+      <div className="relative min-h-[calc(100vh-80px)] flex items-center justify-center p-4 py-12 bg-base text-primary font-jakarta overflow-hidden">
+        {/* Ambient Glow */}
+        <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-0 h-[450px] w-[450px] rounded-full bg-brand/10 blur-[120px] opacity-60" />
 
-        <div className="w-full max-w-md rounded-2xl bg-surface p-8 shadow-2xl border border-line relative z-10">
+        <div className="relative z-10 w-full max-w-md rounded-[2rem] bg-surface/80 p-8 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-line backdrop-blur-xl">
           <div className="text-center mb-8">
-            <h2 className="text-3xl font-extrabold tracking-tight text-brand">
+            <h1 className="text-3xl font-extrabold tracking-tight text-brand">
               Learn<span className="text-primary font-medium">Bridge</span>
-            </h2>
-
-            <p className="text-sm text-secondary mt-2">
-              Portal Evaluasi Pelajaran SMK
+            </h1>
+            <p className="text-xs font-bold uppercase tracking-widest text-muted mt-2">
+              Masuk ke Akun Anda
             </p>
           </div>
 
@@ -148,18 +148,18 @@ export default function LoginPage() {
             )}
 
             <div>
-              <label className="block text-xs font-semibold text-secondary uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-secondary uppercase tracking-wider mb-2">
                 Masuk Sebagai
               </label>
 
-              <div className="grid grid-cols-2 gap-2 p-1 bg-base border border-line rounded-xl">
+              <div className="grid grid-cols-2 gap-2 p-1.5 bg-base/60 border border-line rounded-2xl">
                 <button
                   type="button"
                   onClick={() => setTabRole("siswa")}
-                  className={`py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                  className={`py-2.5 text-xs font-bold rounded-xl transition-all cursor-pointer ${
                     tabRole === "siswa"
-                      ? "bg-brand text-primary font-bold shadow-md"
-                      : "text-secondary hover:text-primary"
+                      ? "bg-brand text-primary shadow-lg shadow-brand/20 scale-[1.02]"
+                      : "text-muted hover:text-primary hover:bg-surface/50"
                   }`}
                 >
                   Siswa
@@ -168,10 +168,10 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setTabRole("guru")}
-                  className={`py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                  className={`py-2.5 text-xs font-bold rounded-xl transition-all cursor-pointer ${
                     tabRole === "guru"
-                      ? "bg-brand text-primary font-bold shadow-md"
-                      : "text-secondary hover:text-primary"
+                      ? "bg-brand text-primary shadow-lg shadow-brand/20 scale-[1.02]"
+                      : "text-muted hover:text-primary hover:bg-surface/50"
                   }`}
                 >
                   Guru
@@ -180,7 +180,7 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-secondary uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-secondary uppercase tracking-wider mb-2">
                 Email
               </label>
 
@@ -194,10 +194,10 @@ export default function LoginPage() {
                     message: "Format email tidak valid",
                   },
                 })}
-                className={`w-full rounded-xl border bg-base p-3.5 text-sm text-primary placeholder:text-muted focus:outline-none transition-all ${
+                className={`w-full rounded-2xl border bg-base/80 px-4 py-3.5 text-sm text-primary placeholder:text-muted/40 focus:outline-none transition-all ${
                   errors.email
-                    ? "border-av-red focus:border-av-red"
-                    : "border-line focus:border-brand focus:ring-1 focus:ring-brand"
+                    ? "border-av-red focus:border-av-red focus:ring-1 focus:ring-av-red"
+                    : "border-line focus:border-brand focus:ring-1 focus:ring-brand focus:bg-base"
                 }`}
               />
 
@@ -210,11 +210,11 @@ export default function LoginPage() {
 
             <div>
               <div className="flex justify-between items-center mb-2">
-                <label className="block text-xs font-semibold text-secondary uppercase tracking-wider">
+                <label className="block text-xs font-bold text-secondary uppercase tracking-wider">
                   Password
                 </label>
 
-                <a href="#" className="text-xs text-brand hover:underline">
+                <a href="#" className="text-xs text-brand hover:underline font-semibold">
                   Lupa password?
                 </a>
               </div>
@@ -225,10 +225,10 @@ export default function LoginPage() {
                 {...register("password", {
                   required: "Password wajib diisi",
                 })}
-                className={`w-full rounded-xl border bg-base p-3.5 text-sm text-primary placeholder:text-muted focus:outline-none transition-all ${
+                className={`w-full rounded-2xl border bg-base/80 px-4 py-3.5 text-sm text-primary placeholder:text-muted/40 focus:outline-none transition-all ${
                   errors.password
-                    ? "border-av-red focus:border-av-red"
-                    : "border-line focus:border-brand focus:ring-1 focus:ring-brand"
+                    ? "border-av-red focus:border-av-red focus:ring-1 focus:ring-av-red"
+                    : "border-line focus:border-brand focus:ring-1 focus:ring-brand focus:bg-base"
                 }`}
               />
 
@@ -242,7 +242,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full cursor-pointer rounded-xl bg-brand py-3.5 font-semibold text-sm text-primary hover:bg-brand-hover active:scale-[0.98] transition-all shadow-lg mt-2 disabled:opacity-50"
+              className="w-full cursor-pointer rounded-2xl bg-brand py-4 font-bold text-sm text-primary hover:bg-brand-hover active:scale-[0.98] transition-all shadow-lg shadow-brand/20 mt-2 disabled:opacity-50"
             >
               {isSubmitting
                 ? "Memproses..."
@@ -252,7 +252,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={handleGoogleLogin}
-              className="w-full cursor-pointer rounded-xl border border-line bg-base py-3.5 font-semibold text-sm text-primary hover:bg-surface transition-all flex items-center justify-center gap-3"
+              className="w-full cursor-pointer rounded-2xl border border-line bg-base/60 hover:bg-base py-3.5 font-semibold text-sm text-primary hover:border-line-strong transition-all flex items-center justify-center gap-3"
             >
               <svg
                 width="18"
@@ -280,11 +280,11 @@ export default function LoginPage() {
               Masuk dengan Google
             </button>
 
-            <p className="text-xs font-bold text-secondary text-center mt-4">
+            <p className="text-xs font-semibold text-secondary text-center mt-5">
               Belum punya akun?{" "}
               <a
                 href="/register"
-                className="text-brand hover:underline cursor-pointer inline-block active:scale-95 transition-all"
+                className="text-brand hover:underline cursor-pointer font-bold inline-block active:scale-95 transition-all"
               >
                 Daftar sekarang
               </a>
